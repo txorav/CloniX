@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CloniX</string>
+
+    <!-- 主界面 -->
+    <string name="app_title">CloniX</string>
+    <string name="app_subtitle">真正的多开应用克隆引擎：独立桌面图标，独立数据存储。</string>
+    <string name="hint_search">搜索已安装应用</string>
+    <string name="title_installed_apps">已安装应用</string>
+    <string name="switch_include_system">系统应用</string>
+    <string name="empty_app_list">未找到匹配的应用。</string>
+    <string name="loading_apps">正在加载应用…</string>
+
+    <!-- 导航 -->
+    <string name="nav_apps">应用</string>
+    <string name="nav_clones">克隆</string>
+    <string name="nav_settings">设置</string>
+
+    <!-- 克隆底部面板 -->
+    <string name="sheet_title_arg">克隆：%1$s</string>
+    <string name="sheet_hint_pattern">选择克隆名称、图标外观与实例编号选项</string>
+    <string name="hint_label_prefix">名称前缀</string>
+    <string name="label_clone_count">克隆数量</string>
+    <string name="label_number_in_name">应用名称添加编号</string>
+    <string name="label_number_in_name_hint">应用名称将变为「名称 #1」「名称 #2」</string>
+    <string name="label_number_in_icon">图标角标添加编号</string>
+    <string name="label_number_in_icon_hint">在桌面图标上绘制 #1、#2 编号角标</string>
+    <string name="label_hue_shift">图标色相偏移</string>
+    <string name="label_hue_shift_hint">为每个克隆图标赋予不同的颜色</string>
+    <string name="label_root_install">Root 静默安装</string>
+    <string name="label_root_install_hint">通过 su 静默安装，无需确认弹窗</string>
+    <string name="button_start_clones">开始克隆</string>
+    <string name="button_install_apk">安装 APK</string>
+
+    <!-- 克隆标签页 -->
+    <string name="title_your_clones">我的克隆</string>
+    <string name="no_clones_yet">还没有克隆——选一个应用打造第一个吧。</string>
+    <string name="clones_empty_title">尚未创建任何克隆</string>
+    <string name="clones_empty_subtitle">在“应用”标签中选择任意已安装应用，即可打造拥有独立图标与存储的克隆实例。</string>
+    <string name="btn_go_to_apps">浏览应用</string>
+    <string name="button_open">启动</string>
+    <string name="button_uninstall">卸载</string>
+    <string name="uninstall_title">卸载克隆</string>
+    <string name="uninstall_message_arg">要从这台设备移除 %1$s 吗？</string>
+    <string name="uninstall">卸载</string>
+
+    <!-- 设置标签页 -->
+    <string name="title_settings">设置</string>
+    <string name="pref_category_appearance">外观与主题</string>
+    <string name="pref_theme">主题模式</string>
+    <string name="pref_theme_summary">跟随系统、浅色或深色模式</string>
+    <string name="theme_system">跟随系统</string>
+    <string name="theme_light">浅色主题</string>
+    <string name="theme_dark">深色主题</string>
+
+    <string name="pref_category_cloning">克隆与图标</string>
+    <string name="pref_auto_hue">自动色相偏移</string>
+    <string name="pref_auto_hue_desc">为每个克隆实例轮换图标颜色</string>
+    <string name="pref_badge_icons_setting">克隆编号角标</string>
+    <string name="pref_badge_icons_desc">在桌面图标上叠加 #1、#2 编号角标</string>
+
+    <string name="pref_category_install">安装引擎</string>
+    <string name="pref_shizuku_install_setting">Shizuku / ADB 静默安装</string>
+    <string name="pref_shizuku_install_desc">使用 Shizuku 特权 shell（uid 2000）直接后台静默安装</string>
+    <string name="shizuku_status_authorized">Shizuku 已激活（ADB shell 已授权）</string>
+    <string name="shizuku_status_permission_needed">Shizuku 服务运行中（点按授权）</string>
+    <string name="shizuku_status_not_running">Shizuku 未运行或未安装</string>
+    <string name="pref_root_install_setting">Root 静默安装</string>
+    <string name="pref_root_install_desc">使用 Magisk / APatch root 权限直接后台静默安装</string>
+    <string name="root_status_granted">Root 权限已激活（su uid=0）</string>
+    <string name="root_status_not_granted">Root 不可用（未获取）</string>
+
+    <string name="pref_category_storage">存储与缓存</string>
+    <string name="pref_clear_cache">清理缓存与暂存文件</string>
+    <string name="pref_clear_cache_desc">删除临时 APK 构建产物与缓存数据</string>
+    <string name="toast_cache_cleared">已清理 %1$s 的临时暂存文件</string>
+
+    <string name="pref_category_about">关于 CloniX</string>
+    <string name="about_version">CloniX v1.1.2 Pro</string>
+    <string name="about_desc">高级 Android 应用克隆器：无限多开、组件重映射、桌面图标角标自定义与沙箱运行时隔离。</string>
+
+    <!-- 权限与对话框 -->
+    <string name="install_permission_rationale">CloniX 需要“安装未知应用”权限才能安装克隆 APK。</string>
+    <string name="toast_open_settings_failed">无法打开权限页面——请在系统设置中手动开启。</string>
+    <string name="toast_clone_not_installed">该克隆未安装（可能已被移除）</string>
+    <plurals name="toast_clones_started">
+        <item quantity="one">正在打造 %2$s 的 1 个克隆…</item>
+        <item quantity="other">正在打造 %2$s 的 %1$d 个克隆…</item>
+    </plurals>
+
+    <!-- 通知渠道 -->
+    <string name="notif_channel_clone_jobs">克隆任务</string>
+    <string name="notif_channel_clone_jobs_desc">克隆构建与安装过程的实时进度。</string>
+    <string name="notif_channel_install_jobs">安装结果</string>
+    <string name="notif_channel_install_jobs_desc">每次克隆安装的最终结果。</string>
+
+    <!-- 服务与接收器通知 -->
+    <string name="notif_clone_running_title">克隆进行中</string>
+    <string name="notif_preparing">正在准备克隆…</string>
+    <string name="notif_clone_progress_arg">克隆 %1$d/%2$d · %3$s</string>
+    <string name="notif_clone_installed_title">克隆已安装：%1$s</string>
+    <string name="notif_clone_failed_title">克隆失败：%1$s</string>
+    <string name="notif_confirm_title">需要确认：%1$s</string>
+    <string name="notif_confirm_text">点按以在 Android 中批准安装（或使用刚打开的对话框）。</string>
+    <string name="notif_install_success_title">克隆已安装：%1$s</string>
+    <string name="notif_install_success_text">克隆安装成功。可从桌面或“克隆”列表启动。</string>
+    <string name="notif_install_failed_title">克隆安装失败：%1$s</string>
+    <string name="notif_install_failed_generic">CloniX 无法完成本次安装。</string>
+
+    <!-- 克隆步骤（通知/事件流） -->
+    <string name="clone_step_starting">启动中…</string>
+
+    <!-- 批量选择与操作 -->
+    <string name="action_select">选择</string>
+    <string name="action_select_all">全选</string>
+    <string name="action_deselect_all">取消全选</string>
+    <string name="action_close_selection">关闭</string>
+    <string name="selected_count_format">已选 %1$d 项</string>
+    <string name="btn_batch_clone">批量克隆（%1$d）</string>
+    <string name="btn_batch_uninstall">卸载（%1$d）</string>
+    <string name="btn_batch_install">安装（%1$d）</string>
+    <string name="btn_batch_remove">移除（%1$d）</string>
+    <string name="sheet_batch_clone_title">批量克隆 %1$d 个应用</string>
+    <string name="confirm_batch_uninstall_title">批量卸载克隆</string>
+    <string name="confirm_batch_uninstall_msg">要从设备卸载 %1$d 个选中的克隆吗？</string>
+    <string name="confirm_batch_remove_title">移除选中克隆</string>
+    <string name="confirm_batch_remove_msg">要从列表移除 %1$d 个选中克隆并删除缓存的 APK 文件吗？</string>
+
+    <!-- 动态 UI 字符串（本地化抽取） -->
+    <string name="action_clone">克隆</string>
+    <string name="action_install">安装</string>
+    <string name="action_remove">移除</string>
+    <string name="fmt_clone_with_count">克隆（%1$d）</string>
+    <string name="selection_none">已选 0 项</string>
+    <string name="title_installed_clones">已安装的克隆</string>
+    <string name="toast_none_installable">选中的克隆中没有可安装的 APK</string>
+    <string name="toast_batch_installing_root">正在通过 Root 静默安装 %1$d 个克隆…</string>
+    <string name="toast_batch_installing_shizuku">正在通过 Shizuku 静默安装 %1$d 个克隆…</string>
+    <string name="toast_batch_install_done">已安装 %1$d/%2$d 个克隆</string>
+    <string name="toast_batch_install_done_shizuku">已通过 Shizuku 安装 %1$d/%2$d 个克隆</string>
+    <string name="toast_none_installed">选中的克隆当前均未安装</string>
+    <string name="toast_batch_uninstalling_root">正在通过 Root 静默卸载 %1$d 个克隆…</string>
+    <string name="toast_batch_uninstalling_shizuku">正在通过 Shizuku 静默卸载 %1$d 个克隆…</string>
+    <string name="toast_batch_uninstall_done">已卸载 %1$d/%2$d 个克隆</string>
+    <string name="toast_batch_uninstall_done_shizuku">已通过 Shizuku 卸载 %1$d/%2$d 个克隆</string>
+    <string name="toast_batch_removed">已从列表移除 %1$d 个克隆</string>
+    <string name="toast_shizuku_granted">Shizuku 授权成功</string>
+    <string name="toast_shizuku_denied">Shizuku 授权被拒绝</string>
+    <string name="toast_clone_apk_missing">存储中找不到克隆 APK</string>
+    <string name="toast_installing_root_arg">正在通过 Root 静默安装 %1$s…</string>
+    <string name="toast_installed_success">%1$s 安装成功！</string>
+    <string name="toast_root_install_failed">Root 安装失败</string>
+    <string name="toast_installing_shizuku_arg">正在通过 Shizuku 静默安装 %1$s…</string>
+    <string name="toast_installed_success_shizuku">%1$s 通过 Shizuku 安装成功！</string>
+    <string name="toast_shizuku_install_failed">Shizuku 安装失败</string>
+    <string name="toast_uninstalled_arg">已卸载 %1$s</string>
+    <string name="toast_uninstalled_shizuku_arg">已通过 Shizuku 卸载 %1$s</string>
+    <string name="dialog_remove_record_title">移除克隆记录</string>
+    <string name="dialog_remove_record_msg">要从克隆列表移除 %1$s 并删除其存储的 APK 吗？</string>
+    <string name="label_silent_install_both">静默安装（Root / Shizuku）</string>
+    <string name="label_silent_install_both_hint">直接后台静默安装，无确认弹窗</string>
+    <string name="label_silent_install_unavailable">静默安装（不可用）</string>
+    <string name="label_silent_install_unavailable_hint">需要 Root 权限或已授权的 Shizuku 服务</string>
+    <string name="fmt_create_n_clones">创建 %1$d 个克隆</string>
+    <string name="fmt_forge_n_clones">打造 %1$d 个克隆（每个应用 %2$d 个）</string>
+    <string name="fmt_more_apps">及另外 %1$d 个应用</string>
+    <string name="toast_forging_multi_apps">正在为 %1$d 个应用打造克隆…</string>
+    <string name="fmt_apps_count">%1$d 个应用</string>
+    <string name="fmt_installed_count">已安装 %1$d 个</string>
+    <string name="fmt_cache_summary">已缓存 %1$s</string>
+</resources>

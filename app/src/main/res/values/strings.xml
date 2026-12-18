@@ -75,7 +75,7 @@
     <string name="toast_cache_cleared">Cleared %1$s of temporary staging files</string>
 
     <string name="pref_category_about">About CloniX</string>
-    <string name="about_version">CloniX v1.0.0 Pro</string>
+    <string name="about_version">CloniX v1.1.2 Pro</string>
     <string name="about_desc">Advanced Android application cloner with unlimited instances, component remapping, launcher icon badge customization, and sandbox runtime isolation.</string>
 
     <!-- Permissions and dialogs -->
@@ -124,4 +124,47 @@
     <string name="confirm_batch_uninstall_msg">Uninstall %1$d selected clones from your device?</string>
     <string name="confirm_batch_remove_title">Remove Selected Clones</string>
     <string name="confirm_batch_remove_msg">Remove %1$d selected clones from your list and delete any cached APK files?</string>
+
+    <!-- Dynamic UI strings (extracted for localization) -->
+    <string name="action_clone">Clone</string>
+    <string name="action_install">Install</string>
+    <string name="action_remove">Remove</string>
+    <string name="fmt_clone_with_count">Clone (%1$d)</string>
+    <string name="selection_none">0 selected</string>
+    <string name="title_installed_clones">Installed Clones</string>
+    <string name="toast_none_installable">None of the selected clones have an installable APK</string>
+    <string name="toast_batch_installing_root">Silently installing %1$d clones via root…</string>
+    <string name="toast_batch_installing_shizuku">Silently installing %1$d clones via Shizuku…</string>
+    <string name="toast_batch_install_done">Installed %1$d of %2$d clones</string>
+    <string name="toast_batch_install_done_shizuku">Installed %1$d of %2$d clones via Shizuku</string>
+    <string name="toast_none_installed">None of the selected clones are currently installed</string>
+    <string name="toast_batch_uninstalling_root">Silently uninstalling %1$d clones via root…</string>
+    <string name="toast_batch_uninstalling_shizuku">Silently uninstalling %1$d clones via Shizuku…</string>
+    <string name="toast_batch_uninstall_done">Uninstalled %1$d of %2$d clones</string>
+    <string name="toast_batch_uninstall_done_shizuku">Uninstalled %1$d of %2$d clones via Shizuku</string>
+    <string name="toast_batch_removed">Removed %1$d clones from list</string>
+    <string name="toast_shizuku_granted">Shizuku authorization granted</string>
+    <string name="toast_shizuku_denied">Shizuku authorization denied</string>
+    <string name="toast_clone_apk_missing">Clone APK not found in storage</string>
+    <string name="toast_installing_root_arg">Installing %1$s silently via root…</string>
+    <string name="toast_installed_success">Installed %1$s successfully!</string>
+    <string name="toast_root_install_failed">Root installation failed</string>
+    <string name="toast_installing_shizuku_arg">Installing %1$s silently via Shizuku…</string>
+    <string name="toast_installed_success_shizuku">Installed %1$s successfully via Shizuku!</string>
+    <string name="toast_shizuku_install_failed">Shizuku installation failed</string>
+    <string name="toast_uninstalled_arg">Uninstalled %1$s</string>
+    <string name="toast_uninstalled_shizuku_arg">Uninstalled %1$s via Shizuku</string>
+    <string name="dialog_remove_record_title">Remove Clone Record</string>
+    <string name="dialog_remove_record_msg">Remove %1$s from your clones list and delete its stored APK?</string>
+    <string name="label_silent_install_both">Silent Install (Root / Shizuku)</string>
+    <string name="label_silent_install_both_hint">Direct silent background installation without popups</string>
+    <string name="label_silent_install_unavailable">Silent Install (Unavailable)</string>
+    <string name="label_silent_install_unavailable_hint">Requires Root access or authorized Shizuku service</string>
+    <string name="fmt_create_n_clones">Create %1$d Clones</string>
+    <string name="fmt_forge_n_clones">Forge %1$d Clones (%2$d per app)</string>
+    <string name="fmt_more_apps">and %1$d more apps</string>
+    <string name="toast_forging_multi_apps">Forging clones for %1$d apps…</string>
+    <string name="fmt_apps_count">%1$d apps</string>
+    <string name="fmt_installed_count">%1$d installed</string>
+    <string name="fmt_cache_summary">%1$s cached</string>
 </resources>

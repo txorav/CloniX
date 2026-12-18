@@ -11,6 +11,25 @@ CloniX avoids the fatal on modern Android (12–16) limits of legacy virtual-con
 (VirtualApp-style Binder UID mismatches, phantom process killing, keystore2 alias collisions,
 shared storage): each clone is a **first-class citizen of the OS itself**.
 
+## 🇨🇳 简体中文汉化版 / Sinicized Fork (maintained by [longyun886](https://github.com/longyun886))
+
+**中文** — 本 fork 在上游基础上发布两个修复版：
+
+- **v1.1.1**：修复启动崩溃（Activity 构造期 Context NPE——任何设备安装官方 v1.1.0 均 100% 闪退，小米 14 为首批报告。根因分析与修复时间线见 [devlog](docs/devlog/2026-12-18-xiaomi14-crash-fix.md)）。
+- **v1.1.2**：**全量简体中文界面**——139 条字符串资源翻译 + 40 处硬编码 UI 文案资源化（Toast/对话框/批量操作全覆盖），中文系统开箱即用。过程见 [devlog](docs/devlog/2026-12-19-sinicize-v112-renotify.md)。
+
+**English** — this fork ships the startup-crash fix (v1.1.1: constructor-time Context NPE, 100% crash on the official v1.1.0 build on any device) and a **full Simplified Chinese UI** (v1.1.2: 139 translated string resources + 40 hardcoded UI strings extracted to resources).
+
+| 下载 / Download | 内容 / Contents | SHA-256 |
+|---|---|---|
+| [CloniX v1.1.1 APK](https://github.com/longyun886/CloniX/releases/download/v1.1.1/app-release.apk) | 启动崩溃修复 / startup-crash fix | `707d97d6…05087e`（完整值见 [release notes](https://github.com/longyun886/CloniX/releases/tag/v1.1.1)） |
+| [CloniX v1.1.2 APK](https://github.com/longyun886/CloniX/releases/download/v1.1.2/app-release.apk) | 崩溃修复 + 简体中文 / fix + zh-CN UI | `9b09a5eb…4ae93`（完整值见 [release notes](https://github.com/longyun886/CloniX/releases/tag/v1.1.2)） |
+
+- 全部发布与校验和 / All releases & checksums: **<https://github.com/longyun886/CloniX/releases>**
+- 上游同步 PR / Upstream sync PR: **[txorav/CloniX#3](https://github.com/txorav/CloniX/pull/3)**
+- 系统要求 / Requirements: Android 9.0+（API 28）· `arm64-v8a` / `armeabi-v7a`
+- ⚠️ 签名说明 / Signature: fork 使用自有密钥签名 / fork-signed with its own key —— 与官方包互升级需先卸载 / uninstall required when switching between official and fork builds。官方 `CloniX-release.keystore` 口令未公开；公开后本 fork 将以官方密钥重打 tag，产出与官方同签名的构建。
+
 ## How it works
 
 ### Builder pipeline (runs inside CloniX)

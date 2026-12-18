@@ -74,7 +74,7 @@
             android:insetRight="0dp"
             android:insetBottom="0dp"
             android:paddingHorizontal="14dp"
-            android:text="Clone"
+            android:text="@string/action_clone"
             android:textSize="13sp"
             app:cornerRadius="20dp" />
     </LinearLayout>

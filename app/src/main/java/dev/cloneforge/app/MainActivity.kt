@@ -132,9 +132,9 @@ class MainActivity : AppCompatActivity() {
             runOnUiThread {
                 updateSettingsUi()
                 if (grantResult == PackageManager.PERMISSION_GRANTED) {
-                    Toast.makeText(this, "Shizuku authorization granted", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.toast_shizuku_granted), Toast.LENGTH_SHORT).show()
                 } else {
-                    Toast.makeText(this, "Shizuku authorization denied", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.toast_shizuku_denied), Toast.LENGTH_SHORT).show()
                 }
             }
         }
@@ -340,7 +340,7 @@ class MainActivity : AppCompatActivity() {
             btnAppsSelectMode.isVisible = false
             tvAppsSelectionCount.text = getString(R.string.selected_count_format, count)
             btnAppsBatchClone.isEnabled = count > 0
-            btnAppsBatchClone.text = if (count > 0) "Clone ($count)" else "Clone"
+            btnAppsBatchClone.text = if (count > 0) getString(R.string.fmt_clone_with_count, count) else getString(R.string.action_clone)
             val total = appAdapter.itemCount
             btnAppsSelectAll.text = if (count == total && total > 0) {
                 getString(R.string.action_deselect_all)
@@ -419,13 +419,13 @@ class MainActivity : AppCompatActivity() {
             val countInstalled = selected.count { it.isInstalled }
 
             btnClonesBatchInstall.isEnabled = countInstallable > 0
-            btnClonesBatchInstall.text = if (countInstallable > 0) "Install ($countInstallable)" else "Install"
+            btnClonesBatchInstall.text = if (countInstallable > 0) getString(R.string.btn_batch_install, countInstallable) else getString(R.string.action_install)
 
             btnClonesBatchUninstall.isEnabled = countInstalled > 0
-            btnClonesBatchUninstall.text = if (countInstalled > 0) "Uninstall ($countInstalled)" else "Uninstall"
+            btnClonesBatchUninstall.text = if (countInstalled > 0) getString(R.string.btn_batch_uninstall, countInstalled) else getString(R.string.uninstall)
 
             btnClonesBatchRemove.isEnabled = count > 0
-            btnClonesBatchRemove.text = if (count > 0) "Remove ($count)" else "Remove"
+            btnClonesBatchRemove.text = if (count > 0) getString(R.string.btn_batch_remove, count) else getString(R.string.action_remove)
         } else {
             cardClonesSelectionBar.isVisible = false
             btnClonesSelectMode.isVisible = true
@@ -442,7 +442,7 @@ class MainActivity : AppCompatActivity() {
         val selected = cloneAdapter.getSelectedItems()
         val installable = selected.filter { !it.isInstalled && it.entry.apkPath.isNotBlank() && File(it.entry.apkPath).exists() }
         if (installable.isEmpty()) {
-            Toast.makeText(this, "None of the selected clones have an installable APK", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_none_installable), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -450,7 +450,7 @@ class MainActivity : AppCompatActivity() {
         val hasShizuku = ShizukuInstaller.isShizukuPermissionGranted()
 
         if (prefs.isRootInstallEnabled && hasRoot) {
-            Toast.makeText(this, "Silently installing ${installable.size} clones via root…", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_batch_installing_root, installable.size), Toast.LENGTH_SHORT).show()
             lifecycleScope.launch(Dispatchers.IO) {
                 var successCount = 0
                 for (item in installable) {
@@ -460,11 +460,11 @@ class MainActivity : AppCompatActivity() {
                 withContext(Dispatchers.Main) {
                     exitClonesSelectionMode()
                     renderClones()
-                    Toast.makeText(this@MainActivity, "Installed $successCount of ${installable.size} clones", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@MainActivity, getString(R.string.toast_batch_install_done, successCount, installable.size), Toast.LENGTH_SHORT).show()
                 }
             }
         } else if (prefs.isShizukuInstallEnabled && hasShizuku) {
-            Toast.makeText(this, "Silently installing ${installable.size} clones via Shizuku…", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_batch_installing_shizuku, installable.size), Toast.LENGTH_SHORT).show()
             lifecycleScope.launch(Dispatchers.IO) {
                 var successCount = 0
                 for (item in installable) {
@@ -474,7 +474,7 @@ class MainActivity : AppCompatActivity() {
                 withContext(Dispatchers.Main) {
                     exitClonesSelectionMode()
                     renderClones()
-                    Toast.makeText(this@MainActivity, "Installed $successCount of ${installable.size} clones via Shizuku", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this@MainActivity, getString(R.string.toast_batch_install_done_shizuku, successCount, installable.size), Toast.LENGTH_SHORT).show()
                 }
             }
         } else {
@@ -489,7 +489,7 @@ class MainActivity : AppCompatActivity() {
         val selected = cloneAdapter.getSelectedItems()
         val installed = selected.filter { it.isInstalled }
         if (installed.isEmpty()) {
-            Toast.makeText(this, "None of the selected clones are currently installed", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_none_installed), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -501,7 +501,7 @@ class MainActivity : AppCompatActivity() {
                 val hasRoot = RootHelper.isRootAvailable()
                 val hasShizuku = ShizukuInstaller.isShizukuPermissionGranted()
                 if (prefs.isRootInstallEnabled && hasRoot) {
-                    Toast.makeText(this, "Silently uninstalling ${installed.size} clones via root…", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.toast_batch_uninstalling_root, installed.size), Toast.LENGTH_SHORT).show()
                     lifecycleScope.launch(Dispatchers.IO) {
                         var successCount = 0
                         for (item in installed) {
@@ -514,11 +514,11 @@ class MainActivity : AppCompatActivity() {
                         withContext(Dispatchers.Main) {
                             exitClonesSelectionMode()
                             renderClones()
-                            Toast.makeText(this@MainActivity, "Uninstalled $successCount of ${installed.size} clones", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this@MainActivity, getString(R.string.toast_batch_uninstall_done, successCount, installed.size), Toast.LENGTH_SHORT).show()
                         }
                     }
                 } else if (prefs.isShizukuInstallEnabled && hasShizuku) {
-                    Toast.makeText(this, "Silently uninstalling ${installed.size} clones via Shizuku…", Toast.LENGTH_SHORT).show()
+                    Toast.makeText(this, getString(R.string.toast_batch_uninstalling_shizuku, installed.size), Toast.LENGTH_SHORT).show()
                     lifecycleScope.launch(Dispatchers.IO) {
                         var successCount = 0
                         for (item in installed) {
@@ -531,7 +531,7 @@ class MainActivity : AppCompatActivity() {
                         withContext(Dispatchers.Main) {
                             exitClonesSelectionMode()
                             renderClones()
-                            Toast.makeText(this@MainActivity, "Uninstalled $successCount of ${installed.size} clones via Shizuku", Toast.LENGTH_SHORT).show()
+                            Toast.makeText(this@MainActivity, getString(R.string.toast_batch_uninstall_done_shizuku, successCount, installed.size), Toast.LENGTH_SHORT).show()
                         }
                     }
                 } else {
@@ -563,7 +563,7 @@ class MainActivity : AppCompatActivity() {
                     withContext(Dispatchers.Main) {
                         exitClonesSelectionMode()
                         renderClones()
-                        Toast.makeText(this@MainActivity, "Removed ${selected.size} clones from list", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@MainActivity, getString(R.string.toast_batch_removed, selected.size), Toast.LENGTH_SHORT).show()
                     }
                 }
             }
@@ -687,7 +687,7 @@ class MainActivity : AppCompatActivity() {
             val sizeBytes = (stagingDir.walkTopDown().filter { it.isFile }.sumOf { it.length() }) +
                     (cacheDir.walkTopDown().filter { it.isFile }.sumOf { it.length() })
             val mb = sizeBytes / (1024.0 * 1024.0)
-            val text = String.format("%.2f MB cached", mb)
+            val text = getString(R.string.fmt_cache_summary, String.format("%.2f MB", mb))
             withContext(Dispatchers.Main) {
                 tvCacheSummary.text = text
             }
@@ -791,7 +791,7 @@ class MainActivity : AppCompatActivity() {
         appAdapter.submitList(filtered)
         appEmptyView.isVisible = filtered.isEmpty()
         appRecycler.isVisible = filtered.isNotEmpty()
-        appCountBadge.text = "${filtered.size} apps"
+        appCountBadge.text = getString(R.string.fmt_apps_count, filtered.size)
     }
 
     private fun renderClones() {
@@ -809,7 +809,7 @@ class MainActivity : AppCompatActivity() {
         cloneEmptyView.isVisible = items.isEmpty()
         cloneRecycler.isVisible = items.isNotEmpty()
         val installedCount = items.count { it.isInstalled }
-        cloneCountBadge.text = "$installedCount installed"
+        cloneCountBadge.text = getString(R.string.fmt_installed_count, installedCount)
     }
 
     private fun openClone(entry: CloneHistoryStore.CloneEntry) {
@@ -826,7 +826,7 @@ class MainActivity : AppCompatActivity() {
     private fun installCloneApk(entry: CloneHistoryStore.CloneEntry) {
         val apkFile = File(entry.apkPath)
         if (!apkFile.exists()) {
-            Toast.makeText(this, "Clone APK not found in storage", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_clone_apk_missing), Toast.LENGTH_SHORT).show()
             return
         }
 
@@ -834,28 +834,28 @@ class MainActivity : AppCompatActivity() {
         val hasShizuku = ShizukuInstaller.isShizukuPermissionGranted()
 
         if (prefs.isRootInstallEnabled && hasRoot) {
-            Toast.makeText(this, "Installing ${entry.cloneLabel} silently via root…", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_installing_root_arg, entry.cloneLabel), Toast.LENGTH_SHORT).show()
             lifecycleScope.launch(Dispatchers.IO) {
                 val ok = RootHelper.installApk(apkFile)
                 withContext(Dispatchers.Main) {
                     if (ok) {
-                        Toast.makeText(this@MainActivity, "Installed ${entry.cloneLabel} successfully!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@MainActivity, getString(R.string.toast_installed_success, entry.cloneLabel), Toast.LENGTH_SHORT).show()
                         renderClones()
                     } else {
-                        Toast.makeText(this@MainActivity, "Root installation failed", Toast.LENGTH_LONG).show()
+                        Toast.makeText(this@MainActivity, getString(R.string.toast_root_install_failed), Toast.LENGTH_LONG).show()
                     }
                 }
             }
         } else if (prefs.isShizukuInstallEnabled && hasShizuku) {
-            Toast.makeText(this, "Installing ${entry.cloneLabel} silently via Shizuku…", Toast.LENGTH_SHORT).show()
+            Toast.makeText(this, getString(R.string.toast_installing_shizuku_arg, entry.cloneLabel), Toast.LENGTH_SHORT).show()
             lifecycleScope.launch(Dispatchers.IO) {
                 val ok = ShizukuInstaller.installApk(apkFile)
                 withContext(Dispatchers.Main) {
                     if (ok) {
-                        Toast.makeText(this@MainActivity, "Installed ${entry.cloneLabel} successfully via Shizuku!", Toast.LENGTH_SHORT).show()
+                        Toast.makeText(this@MainActivity, getString(R.string.toast_installed_success_shizuku, entry.cloneLabel), Toast.LENGTH_SHORT).show()
                         renderClones()
                     } else {
-                        Toast.makeText(this@MainActivity, "Shizuku installation failed", Toast.LENGTH_LONG).show()
+                        Toast.makeText(this@MainActivity, getString(R.string.toast_shizuku_install_failed), Toast.LENGTH_LONG).show()
                     }
                 }
             }
@@ -883,10 +883,10 @@ class MainActivity : AppCompatActivity() {
 
         if (!isInstalled) {
             MaterialAlertDialogBuilder(this)
-                .setTitle("Remove Clone Record")
-                .setMessage("Remove ${entry.cloneLabel} from your clones list and delete its stored APK?")
+                .setTitle(getString(R.string.dialog_remove_record_title))
+                .setMessage(getString(R.string.dialog_remove_record_msg, entry.cloneLabel))
                 .setNegativeButton(android.R.string.cancel, null)
-                .setPositiveButton("Remove") { _, _ ->
+                .setPositiveButton(getString(R.string.action_remove)) { _, _ ->
                     history.removeClone(entry.clonePackage)
                     if (entry.apkPath.isNotBlank()) {
                         File(entry.apkPath).parentFile?.deleteRecursively()
@@ -911,7 +911,7 @@ class MainActivity : AppCompatActivity() {
                             if (uninstalled) {
                                 history.removeClone(entry.clonePackage)
                                 renderClones()
-                                Toast.makeText(this@MainActivity, "Uninstalled ${entry.cloneLabel}", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(this@MainActivity, getString(R.string.toast_uninstalled_arg, entry.cloneLabel), Toast.LENGTH_SHORT).show()
                             } else {
                                 startSystemUninstaller(entry.clonePackage)
                             }
@@ -924,7 +924,7 @@ class MainActivity : AppCompatActivity() {
                             if (uninstalled) {
                                 history.removeClone(entry.clonePackage)
                                 renderClones()
-                                Toast.makeText(this@MainActivity, "Uninstalled ${entry.cloneLabel} via Shizuku", Toast.LENGTH_SHORT).show()
+                                Toast.makeText(this@MainActivity, getString(R.string.toast_uninstalled_shizuku_arg, entry.cloneLabel), Toast.LENGTH_SHORT).show()
                             } else {
                                 startSystemUninstaller(entry.clonePackage)
                             }
@@ -982,14 +982,14 @@ class MainActivity : AppCompatActivity() {
             tvRootLabel?.text = getString(R.string.pref_shizuku_install_setting)
             tvRootHelper?.text = getString(R.string.pref_shizuku_install_desc)
         } else if (hasRoot && hasShizuku) {
-            tvRootLabel?.text = "Silent Install (Root / Shizuku)"
-            tvRootHelper?.text = "Direct silent background installation without popups"
+            tvRootLabel?.text = getString(R.string.label_silent_install_both)
+            tvRootHelper?.text = getString(R.string.label_silent_install_both_hint)
         } else if (hasRoot) {
             tvRootLabel?.text = getString(R.string.label_root_install)
             tvRootHelper?.text = getString(R.string.label_root_install_hint)
         } else {
-            tvRootLabel?.text = "Silent Install (Unavailable)"
-            tvRootHelper?.text = "Requires Root access or authorized Shizuku service"
+            tvRootLabel?.text = getString(R.string.label_silent_install_unavailable)
+            tvRootHelper?.text = getString(R.string.label_silent_install_unavailable_hint)
         }
 
         rootSwitch.isEnabled = canSilent
@@ -1000,7 +1000,7 @@ class MainActivity : AppCompatActivity() {
         fun setCount(num: Int) {
             val v = num.coerceAtLeast(1)
             editCount.setText(v.toString())
-            startBtn.text = if (v == 1) getString(R.string.button_start_clones) else "Create $v Clones"
+            startBtn.text = if (v == 1) getString(R.string.button_start_clones) else getString(R.string.fmt_create_n_clones, v)
             when (v) {
                 1 -> chipGroup.check(R.id.chip_count_1)
                 2 -> chipGroup.check(R.id.chip_count_2)
@@ -1036,7 +1036,7 @@ class MainActivity : AppCompatActivity() {
             override fun onTextChanged(s: CharSequence?, a: Int, b: Int, c: Int) {}
             override fun afterTextChanged(s: Editable?) {
                 val num = s?.toString()?.toIntOrNull() ?: 1
-                startBtn.text = if (num == 1) getString(R.string.button_start_clones) else "Create $num Clones"
+                startBtn.text = if (num == 1) getString(R.string.button_start_clones) else getString(R.string.fmt_create_n_clones, num)
             }
         })
 
@@ -1089,7 +1089,7 @@ class MainActivity : AppCompatActivity() {
 
         title.text = getString(R.string.sheet_batch_clone_title, selectedApps.size)
         hint.text = selectedApps.take(3).joinToString { it.label } +
-                (if (selectedApps.size > 3) " and ${selectedApps.size - 3} more apps" else "")
+                (if (selectedApps.size > 3) " " + getString(R.string.fmt_more_apps, selectedApps.size - 3) else "")
         prefixLayout?.isVisible = false
 
         switchNameNumber.isChecked = true
@@ -1107,14 +1107,14 @@ class MainActivity : AppCompatActivity() {
             tvRootLabel?.text = getString(R.string.pref_shizuku_install_setting)
             tvRootHelper?.text = getString(R.string.pref_shizuku_install_desc)
         } else if (hasRoot && hasShizuku) {
-            tvRootLabel?.text = "Silent Install (Root / Shizuku)"
-            tvRootHelper?.text = "Direct silent background installation without popups"
+            tvRootLabel?.text = getString(R.string.label_silent_install_both)
+            tvRootHelper?.text = getString(R.string.label_silent_install_both_hint)
         } else if (hasRoot) {
             tvRootLabel?.text = getString(R.string.label_root_install)
             tvRootHelper?.text = getString(R.string.label_root_install_hint)
         } else {
-            tvRootLabel?.text = "Silent Install (Unavailable)"
-            tvRootHelper?.text = "Requires Root access or authorized Shizuku service"
+            tvRootLabel?.text = getString(R.string.label_silent_install_unavailable)
+            tvRootHelper?.text = getString(R.string.label_silent_install_unavailable_hint)
         }
 
         rootSwitch.isEnabled = canSilent
@@ -1125,7 +1125,7 @@ class MainActivity : AppCompatActivity() {
         fun updateButtonText() {
             val countPerApp = getCount()
             val totalClones = countPerApp * selectedApps.size
-            startBtn.text = "Forge $totalClones Clones ($countPerApp per app)"
+            startBtn.text = getString(R.string.fmt_forge_n_clones, totalClones, countPerApp)
         }
 
         fun setCount(num: Int) {
@@ -1276,7 +1276,7 @@ class MainActivity : AppCompatActivity() {
         } else {
             Toast.makeText(
                 this,
-                "Forging clones for ${request.targetPackages.size} apps…",
+                getString(R.string.toast_forging_multi_apps, request.targetPackages.size),
                 Toast.LENGTH_SHORT
             ).show()
         }
